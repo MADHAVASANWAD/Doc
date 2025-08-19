@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Customer Onboarding</title>
+  <style>
+    /* Reset & base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Container styling */
+    .container {
+      background-color: #fff;
+      max-width: 440px;
+      width: 100%;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* Logo / Main Heading */
+    .logo {
+      font-size: 2em;
+      font-weight: bold;
+      color: #0d47a1; /* Deep blue */
+      margin-bottom: 20px;
+    }
+
+    /* Title */
+    .title {
+      font-size: 1.5em;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    /* Options styling */
+    .option {
+      display: block;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border: 2px solid #0d47a1;
+      border-radius: 8px;
+      font-size: 1.2em;
+      font-weight: 600;
+      color: #0d47a1;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .option:hover {
+      background-color: #e3f2fd;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Already user link style */
+    .already-user {
+      margin-top: 30px;
+      font-size: 1.1em;
+    }
+
+    .already-user a {
+      color: #0d47a1;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    .already-user a:hover {
+      background-color: #e3f2fd;
+    }
+
+    /* Responsive adjustments */
+    @media(max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+      .option {
+        font-size: 1.1em;
+      }
+      .title {
+        font-size: 1.3em;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h3 class="logo">Digital Customer Onboarding</h3>
+  <h3 class="title">Select Type</h3>
+  <a th:href="@{/dco/basicVerification}" class="option">Individual</a>
+  <a th:href="@{/dco/basicVerification}" class="option">Corporate</a>
+  <div class="already-user">
+    <a href="#">Already User?</a>
+  </div>
+</div>
+</body>
+</html>

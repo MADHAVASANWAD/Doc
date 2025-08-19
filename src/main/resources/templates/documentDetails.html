@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banking Document Upload</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7f9fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.8em;
+      color: #2c3e50;
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #34495e;
+      font-size: 1rem;
+    }
+
+    input[type="file"] {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1px solid #dcdde1;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      transition: border-color 0.3s, background-color 0.3s;
+    }
+
+    input[type="file"]:hover {
+      border-color: #3498db;
+      background-color: #f0f8ff;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      background: linear-gradient(to right, #2980b9, #3498db);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #3498db, #5dade2);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+<form action="/submitDocuments" method="post" enctype="multipart/form-data">
+  <h2>Upload Your Banking Documents</h2>
+
+  <div class="input-group">
+    <label for="aadhar">Aadhar:</label>
+    <input type="file" id="aadhar" name="aadhar" />
+  </div>
+
+  <div class="input-group">
+    <label for="pan">PAN:</label>
+    <input type="file" id="pan" name="pan" />
+  </div>
+
+  <div class="input-group">
+    <label for="address">Address:</label>
+    <input type="file" id="address" name="address" />
+  </div>
+
+  <div class="input-group">
+    <label for="signature">Signature:</label>
+    <input type="file" id="signature" name="signature" />
+  </div>
+
+  <button type="submit">Upload Documents</button>
+</form>
+</body>
+</html>

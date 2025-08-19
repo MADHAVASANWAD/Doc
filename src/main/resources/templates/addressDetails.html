@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Address Details</title>
+  <meta charset="UTF-8" />
+  <style>
+    /* Reset and base styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      margin: 40px;
+    }
+
+    /* Main heading style */
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-size: 2.2em;
+      font-weight: 600;
+    }
+
+    /* Form container with card style */
+    form {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 30px 40px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Section headings with bottom border */
+    h2 {
+      margin-top: 30px;
+      margin-bottom: 15px;
+      color: #34495e;
+      border-bottom: 2px solid #dfe6e9;
+      padding-bottom: 8px;
+      font-size: 1.5em;
+      font-weight: 600;
+    }
+
+    /* Groupings for labels and inputs */
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    /* Labels styling */
+    label {
+      flex: 1 1 150px;
+      font-weight: 600;
+      color: #2d3436;
+      margin-right: 15px;
+      font-size: 1em;
+    }
+
+    /* Inputs styling */
+    input[type="text"] {
+      flex: 2 1 250px;
+      padding: 10px 14px;
+      border: 1px solid #b2bec3;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #0984e3;
+      outline: none;
+      box-shadow: 0 0 8px rgba(0, 132, 255, 0.3);
+    }
+
+    /* Horizontal separator line */
+    hr {
+      margin-top: 30px;
+      border: none;
+      border-top: 2px solid #dfe6e9;
+    }
+
+    /* Submit button styling */
+    button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 40px;
+      background-color: #0984e3; /* SBI Blue */
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #0077be;
+      transform: translateY(-1px);
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media(max-width: 768px) {
+      body {
+        margin: 20px;
+      }
+      form {
+        padding: 20px 30px;
+      }
+      label {
+        flex: 1 1 120px;
+        font-size: 0.95em;
+      }
+      input[type="text"] {
+        flex: 2 1 200px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1>Address Details Form</h1>
+<form th:action="@{/insertAddress}" method="post" th:object="${addressDTO}">
+  <!-- Permanent Address -->
+  <h2>Permanent Address</h2>
+  <div class="form-group">
+    <label for="permStreet">Street:</label>
+    <input type="text" id="permStreet" name="permStreet" th:field="*{address.street}" />
+  </div>
+  <div class="form-group">
+    <label for="permCity">City:</label>
+    <input type="text" id="permCity" name="permCity" th:field="*{address.city}" />
+  </div>
+  <div class="form-group">
+    <label for="permState">State:</label>
+    <input type="text" id="permState" name="permState" th:field="*{address.state}" />
+  </div>
+  <div class="form-group">
+    <label for="permPostal_code">Postal Code:</label>
+    <input type="text" id="permPostal_code" name="permPostal_code" th:field="*{address.postal_code}" />
+  </div>
+  <div class="form-group">
+    <label for="permCountry">Country:</label>
+    <input type="text" id="permCountry" name="permCountry" th:field="*{address.country}" />
+  </div>
+  <div class="form-group">
+    <label for="permAddress_type">Address Type:</label>
+    <input type="text" id="permAddress_type" name="permAddress_type" th:field="*{address.address_type}" />
+  </div>
+
+  <!-- Current Address -->
+  <h2>Current Address</h2>
+  <div class="form-group">
+    <label for="currentStreet">Street:</label>
+    <input type="text" id="currentStreet" name="currentStreet" th:field="*{address2.street}" />
+  </div>
+  <div class="form-group">
+    <label for="currentCity">City:</label>
+    <input type="text" id="currentCity" name="currentCity" th:field="*{address2.city}" />
+  </div>
+  <div class="form-group">
+    <label for="currentState">State:</label>
+    <input type="text" id="currentState" name="currentState" th:field="*{address2.state}" />
+  </div>
+  <div class="form-group">
+    <label for="currentPostal_code">Postal Code:</label>
+    <input type="text" id="currentPostal_code" name="currentPostal_code" th:field="*{address2.postal_code}" />
+  </div>
+  <div class="form-group">
+    <label for="currentCountry">Country:</label>
+    <input type="text" id="currentCountry" name="currentCountry" th:field="*{address2.country}" />
+  </div>
+  <div class="form-group">
+    <label for="currentAddress_type">Address Type:</label>
+    <input type="text" id="currentAddress_type" name="currentAddress_type" th:field="*{address2.address_type}" />
+  </div>
+
+  <hr/>
+
+  <button type="submit">Save Address</button>
+</form>
+</body>
+</html>

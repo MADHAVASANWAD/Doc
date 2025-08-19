@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTP Verification</title>
+  <style>
+    /* Reset some default styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Body styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Container styling */
+    .otp-container {
+      background-color: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Heading */
+    h3 {
+      font-size: 1.8em;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    /* Paragraphs */
+    p {
+      font-size: 1em;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    /* OTP label styling */
+    .otp-label {
+      font-weight: 600;
+      font-size: 1.2em;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: #333;
+      text-align: left;
+    }
+
+    /* OTP inputs container */
+    .otp-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* OTP input fields */
+    .otp-inputs input {
+      width: 50px;
+      height: 60px;
+      font-size: 1.8em;
+      text-align: center;
+      border: 2px solid #4CAF50;
+      border-radius: 10px;
+      background-color: #f0f0f0;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+      transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+    }
+
+    .otp-inputs input:hover,
+    .otp-inputs input:focus {
+      border-color: #388E3C;
+      box-shadow: 0 0 8px rgba(56, 142, 60, 0.3);
+      outline: none;
+      background-color: #fff;
+    }
+
+    /* Progress bar container */
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    /* Progress fill */
+    .progress {
+      height: 100%;
+      background-color: #4CAF50;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    /* Timer styling */
+    .timer {
+      font-size: 1.1em;
+      color: #444;
+      margin-bottom: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Resend OTP link styling */
+    .resend-link {
+      display: inline-block;
+      font-weight: 600;
+      color: #388E3C;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .resend-link:hover {
+      background-color: #c8e6c9;
+      color: #2e7d32;
+      transform: translateY(-2px);
+    }
+
+    /* Verify button styling */
+    button {
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #66bb6a, #43a047);
+      border: none;
+      border-radius: 12px;
+      font-size: 1.3em;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: background 0.3s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #81c784, #388e3c);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Responsive adjustments */
+    @media(max-width: 640px) {
+      .otp-container {
+        padding: 30px 20px;
+      }
+      .otp-inputs input {
+        width: 40px;
+        height: 50px;
+        font-size: 1.5em;
+      }
+      h3 {
+        font-size: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="otp-container">
+  <h3>We have sent OTP to your mobile and Email</h3>
+  <p>(OTP sent on <strong th:text="${maskedMobile}">7XXXXXX789</strong>)</p>
+
+  <form th:action="@{/verifyOtp}" th:object="${otp}" method="post">
+    <!-- Enter OTP -->
+    <div class="otp-label">Enter OTP</div>
+    <div class="otp-inputs">
+      <input type="text" maxlength="1" th:field="*{phoneotp1}" />
+      <input type="text" maxlength="1" th:field="*{phoneotp2}" />
+      <input type="text" maxlength="1" th:field="*{phoneotp3}" />
+      <input type="text" maxlength="1" th:field="*{phoneotp4}" />
+      <input type="text" maxlength="1" th:field="*{phoneotp5}" />
+      <input type="text" maxlength="1" th:field="*{phoneotp6}" />
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+      <div class="progress" th:style="'width:' + ${progressPercentage} + '%'"></div>
+    </div>
+    <div class="timer" th:text="'0' + ${minutes} + ' : ' + ${seconds} + ' mins remaining'"></div>
+
+    <!-- Resend OTP -->
+    <div>
+      <a th:href="@{/resendOtp}" class="resend-link">RESEND OTP</a>
+    </div>
+
+    <!-- Email OTP Section -->
+    <p>Please enter the OTP sent to your personal email address</p>
+    <p>(OTP sent on <strong th:text="${maskedEmail}">aXXXXX@gmail.com</strong>)</p>
+    <!-- Enter Email OTP -->
+    <div class="otp-label">Enter OTP</div>
+    <div class="otp-inputs">
+      <input type="text" maxlength="1" th:field="*{emailOtp1}" />
+      <input type="text" maxlength="1" th:field="*{emailOtp2}" />
+      <input type="text" maxlength="1" th:field="*{emailOtp3}" />
+      <input type="text" maxlength="1" th:field="*{emailOtp4}" />
+      <input type="text" maxlength="1" th:field="*{emailOtp5}" />
+      <input type="text" maxlength="1" th:field="*{emailOtp6}" />
+    </div>
+
+    <div style="margin-top:20px;">
+      <button type="submit" class="verify-button">Verify</button>    </div>
+  </form>
+</div>
+</body>
+</html>
